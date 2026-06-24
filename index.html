@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Aguarde a mensagem ❤️</title>
+
+<style>
+body{
+background:#0b0b1a;
+color:white;
+font-family:Arial;
+text-align:center;
+padding-top:100px;
+}
+
+h1{
+color:#ff4d6d;
+}
+
+#timer{
+font-size:30px;
+margin:20px 0;
+}
+
+button{
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Aguarde a mensagem ❤️</h1>
+
+<div id="timer">Carregando...</div>
+
+<button id="btn" onclick="window.location.href='https://marcolisboa07.github.io/felizaniversariocristallys/'">
+Abrir mensagem ❤️
+</button>
+
+<script>
+
+// 👉 DEFINE AMANHÃ À MEIA-NOITE
+const agora = new Date();
+const amanha = new Date();
+amanha.setDate(agora.getDate() + 1);
+amanha.setHours(0, 0, 0, 0);
+
+const dataFinal = amanha.getTime();
+
+const timer = document.getElementById("timer");
+const btn = document.getElementById("btn");
+
+const x = setInterval(() => {
+
+const agoraTime = new Date().getTime();
+const distancia = dataFinal - agoraTime;
+
+if (distancia <= 0) {
+clearInterval(x);
+
+timer.innerHTML = "Agora você pode abrir ❤️";
+btn.style.display = "inline-block";
+
+return;
+}
+
+const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+timer.innerHTML = `${horas}h ${minutos}m ${segundos}s`;
+
+}, 1000);
+
+</script>
+
+</body>
+</html>
